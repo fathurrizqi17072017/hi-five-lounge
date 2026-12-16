@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hi Five Lounge · VIP Beverage &amp; Resto</title>
+<meta name="description" content="Hi Five Lounge, Malang. Nightlife, live music, bottle service. Buy UNITY tickets and reserve tables online.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#141210;--line:#2a2418;--gold:#c9a24b;--gold2:#e8c978;--text:#f3ede0;--mute:#9a907c;--booked:#3a3835;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;min-height:100vh}
+a{color:inherit}
+
+/* ---------- shared top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 20px;background:rgba(10,10,10,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.18em;color:var(--gold2);font-size:15px;text-decoration:none;white-space:nowrap}
+.navlinks{display:flex;gap:18px;align-items:center;font-size:13px}
+.navlinks a{color:var(--mute);text-decoration:none}
+.navlinks a:hover,.navlinks a.on{color:var(--gold2)}
+@media(max-width:640px){.navlinks a:not(.btn){display:none}}
+
+/* ---------- shared buttons / labels ---------- */
+.btn{display:inline-block;border:0;border-radius:10px;padding:13px 26px;font:600 13px Inter,sans-serif;letter-spacing:.1em;text-decoration:none;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.btn.sm{padding:8px 16px;font-size:12px}
+.btn.block{display:block;width:100%;padding:13px;font-size:14px;letter-spacing:.06em}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.navlinks a.btn{color:#1a1405}
+.lg{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:6px 12px;font:600 12px Inter,sans-serif;cursor:pointer}
+.eyebrow{font-size:11px;letter-spacing:.35em;color:var(--mute)}
+h2.sec{font-family:Cinzel,Georgia,serif;font-size:13px;letter-spacing:.28em;color:var(--gold);font-weight:500;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+input{width:100%;background:#0d0c0a;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:11px 12px;font:inherit;margin-top:8px}
+input:focus{outline:none;border-color:var(--gold)}
+
+/* date chips (tickets + reservation) */
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.date{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;text-align:center;font:inherit}
+.date b{display:block;font-size:11px;color:var(--mute);font-weight:500}
+.date em{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--gold2);margin-top:2px}
+.date.on{border-color:var(--gold);background:#2a2110}
+
+/* ---------- page 1: home ---------- */
+#p-home .hero{text-align:center;padding:90px 20px 100px;background:radial-gradient(700px 380px at 50% 0,#33270f,transparent),var(--bg)}
+#p-home .hero h1{font-family:Cinzel,Georgia,serif;font-size:clamp(40px,10vw,84px);letter-spacing:.14em;margin:14px 0 4px;color:var(--gold2);line-height:1.1}
+#p-home .hero .tag{font-size:12px;letter-spacing:.4em;color:var(--mute)}
+#p-home .hero p{max-width:520px;margin:26px auto 32px;color:#cfc6b2}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#p-home section{max-width:1000px;margin:0 auto;padding:64px 20px}
+#p-home .h3big{font-family:Cinzel,Georgia,serif;font-size:28px;margin:0 0 16px;font-weight:700}
+.event{background:linear-gradient(160deg,#1c1608,var(--card));border:1px solid var(--line);border-radius:18px;padding:36px 24px;text-align:center}
+.event .big{font-family:Cinzel,Georgia,serif;font-size:clamp(44px,12vw,92px);font-weight:700;letter-spacing:.12em;color:#fff;line-height:1}
+.event .meta{color:var(--mute);margin:14px 0 24px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#p-home .card b{display:block;color:var(--gold2);font-family:Cinzel,Georgia,serif;font-size:18px;margin-bottom:4px}
+#p-home .card span{color:var(--mute);font-size:14px}
+.price{margin-top:12px;font-weight:600;color:var(--text)}
+.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.info div{border-left:2px solid var(--gold);padding-left:14px}
+.info small{display:block;color:var(--mute);letter-spacing:.2em;font-size:11px}
+.final{text-align:center;border-top:1px solid var(--line)}
+.dolls{margin-top:16px;background:linear-gradient(160deg,#241018,var(--card));border:1px solid var(--line);border-radius:18px;padding:32px 24px;text-align:center}
+.dolls .big{font-family:Cinzel,Georgia,serif;font-size:clamp(40px,11vw,76px);font-weight:700;letter-spacing:.14em;color:#ff5c8a;line-height:1;margin:8px 0}
+.lu{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 8px}
+.lu span{border:1px solid var(--gold);border-radius:999px;padding:7px 18px;font-size:14px;color:var(--gold2)}
+.lu span.mc{border-style:dashed;color:var(--text)}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:28px 20px 40px;border-top:1px solid var(--line)}
+.stafflink{background:none;border:0;color:var(--mute);font:inherit;font-size:11px;letter-spacing:.2em;cursor:pointer;margin-top:10px;opacity:.55}
+.stafflink:hover{color:var(--gold2);opacity:1}
+
+/* ---------- page 2: tickets ---------- */
+#p-tickets .hero{text-align:center;padding:26px 20px 8px}
+#p-tickets .hero h1{font-family:Cinzel,Georgia,serif;font-size:clamp(46px,13vw,88px);letter-spacing:.12em;margin:8px 0 0;color:#fff;line-height:1}
+#p-tickets .hero p{color:var(--mute);margin:10px 0 0;font-size:14px}
+#p-tickets main{max-width:900px;margin:0 auto;padding:20px;display:grid;gap:16px}
+@media(min-width:820px){#p-tickets main{grid-template-columns:1.3fr 1fr;align-items:start}}
+#p-tickets .dates{margin-bottom:18px}
+.tier{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.tier b{display:block;font-size:15px}
+.tier small{color:var(--mute)}
+.pr{color:var(--gold2);font-weight:600;font-size:14px;margin-top:2px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:18px;cursor:pointer}
+.qty span{min-width:18px;text-align:center;font-weight:600}
+.ticket{position:relative;background:linear-gradient(160deg,#1f1809,var(--card));border:1px solid var(--gold);border-radius:16px;padding:20px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:96px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--gold)}
+.ticket::before{left:-11px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.ticket .tn{font-family:Cinzel,Georgia,serif;font-size:30px;font-weight:700;letter-spacing:.1em}
+.ticket .tm{color:var(--mute);font-size:13px}
+.cut{border-top:2px dashed var(--line);margin:30px -4px 16px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0;color:var(--mute)}
+.row span:last-child{color:var(--text)}
+.total{font-size:20px;font-weight:600;color:var(--gold2)}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+
+/* ---------- page 3: reservation ---------- */
+#p-reserve header{text-align:center;padding:28px 16px 8px}
+#p-reserve .brand{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:28px;letter-spacing:.18em;color:var(--gold2)}
+#p-reserve .sub{font-size:11px;letter-spacing:.3em;color:var(--mute);margin-top:4px}
+#p-reserve .pres{margin-top:18px;font-size:12px;color:var(--mute);letter-spacing:.2em}
+#p-reserve .ev{font-family:Cinzel,Georgia,serif;font-size:34px;font-weight:700;letter-spacing:.12em;color:#fff;margin-top:2px}
+#p-reserve .ev.dolls{color:#ff5c8a}
+#p-reserve main{max-width:1100px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){#p-reserve main{grid-template-columns:1.7fr 1fr}}
+.mapwrap{overflow-x:auto}
+#p-reserve svg{width:100%;min-width:640px;display:block}
+.fix{fill:#1d1b17;stroke:#3a3426;stroke-width:1.5}
+.fixt{fill:var(--mute);font:600 13px Inter,sans-serif;text-anchor:middle}
+.tb{cursor:pointer}
+.tb .sh{fill:rgba(201,162,75,.12);stroke:var(--gold);stroke-width:2;transition:.15s}
+.tb:hover .sh{fill:rgba(201,162,75,.35)}
+.tb text{fill:var(--gold2);font:700 12px Inter,sans-serif;text-anchor:middle;pointer-events:none}
+.tb .t2{font-size:9px;font-weight:500;fill:var(--mute)}
+.tb.booked .sh{fill:var(--booked);stroke:#55514a;stroke-dasharray:4 3}
+.tb.booked text{fill:#6d675b}
+.tb.booked{cursor:not-allowed}
+.edit .tb.booked{cursor:pointer}
+.tb.sel .sh{fill:var(--gold);stroke:var(--gold2)}
+.tb.sel text{fill:#1a1405}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:2px solid var(--gold)}
+.legend b{font-weight:400}
+.prices{display:grid;gap:8px;font-size:13px}
+.prices div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.prices span{color:var(--mute);text-align:right}
+.sum{min-height:70px;font-size:14px;color:var(--mute)}
+.sum strong{display:block;font-family:Cinzel,Georgia,serif;font-size:22px;color:var(--gold2);letter-spacing:.08em}
+#p-reserve ol{margin:0;padding-left:20px;font-size:13px;color:var(--mute);display:grid;gap:8px}
+.side{display:grid;gap:16px;align-content:start}
+.smsg{font-size:12px;color:var(--mute);margin-top:8px}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="logo" href="#home">HI FIVE LOUNGE</a>
+  <div class="navlinks">
+    <a href="#home" data-k="nav_home" data-page="home">Home</a>
+    <a href="#event" data-k="nav_event">Event</a>
+    <a href="#tickets" data-k="nav_tickets" data-page="tickets">Tickets</a>
+    <a class="btn sm" href="#reserve" data-k="nav_reserve" data-page="reserve">Reserve</a>
+    <button class="lg" id="lang" onclick="setLang()">ID</button>
+  </div>
+</nav>
+
+<!-- ============ HOME ============ -->
+<div class="page" id="p-home">
+  <header class="hero" id="top">
+    <div class="eyebrow" data-k="hero_tag">VIP BEVERAGE &amp; RESTO</div>
+    <h1>HI FIVE<br>LOUNGE</h1>
+    <div class="tag" data-k="hero_sub">NIGHTLIFE · MUSIC · BOTTLE SERVICE</div>
+    <p data-k="hero_p">A night made for celebrating. Live music, DJs, and tables you can secure ahead of time.</p>
+    <div class="cta">
+      <a class="btn" href="#reserve" data-k="cta_reserve">RESERVE A TABLE</a>
+      <a class="btn ghost" href="#event" data-k="cta_event">VIEW EVENT</a>
+    </div>
+  </header>
+
+  <section id="event">
+    <h2 class="sec" data-k="sec_event">EVENT</h2>
+    <div class="event">
+      <div class="eyebrow" data-k="res_collective">RESIDENT COLLECTIVE</div>
+      <div class="big">UNITY</div>
+      <div class="meta" data-k="unity_meta">Every Saturday night · Line-up to be announced</div>
+      <a class="btn" href="#tickets" data-k="buy_tickets">BUY UNITY TICKETS</a>
+    </div>
+  </section>
+
+  <section id="schedule" style="padding-top:0">
+    <h2 class="sec" data-k="sec_upcoming">UPCOMING</h2>
+    <div class="dolls">
+      <div class="eyebrow">RUMOROVERHEAD PRESENTS</div>
+      <div class="big">DOLLS</div>
+      <div class="meta" style="color:var(--mute)" data-k="dolls_meta">Sunday, 27 December 2026 · Doors open 10 PM · Hi Five Lounge</div>
+      <div class="lu"><span>Pams</span><span>Ananta</span><span>Juliandi</span><span>Pyer</span><span>Decka</span><span>Shiera</span><span class="mc">MC Moses</span></div>
+      <p style="margin:20px 0 0"><a class="btn" href="#reserve" data-k="dolls_cta">RESERVE A TABLE FOR DOLLS</a></p>
+    </div>
+  </section>
+
+  <section id="tables">
+    <h2 class="sec" data-k="sec_tables">TABLE OPTIONS</h2>
+    <h3 class="h3big" data-k="choose_spot">Choose your spot</h3>
+    <div class="grid">
+      <div class="card"><b data-k="t_table">Table</b><span data-k="t_table_d">4 pax, close to the stage and dance floor.</span><div class="price" data-k="one_bottle">1 bottle</div></div>
+      <div class="card"><b data-k="t_m">Sofa Medium</b><span data-k="t_m_d">6 pax, comfortable for small groups.</span><div class="price">Rp 1.000.000</div></div>
+      <div class="card"><b data-k="t_l">Sofa Large</b><span data-k="t_l_d">8 pax, U-shaped sofa with plenty of space.</span><div class="price">Rp 1.500.000</div></div>
+      <div class="card"><b data-k="t_v">VVIP</b><span data-k="t_v_d">15 pax, private area next to the stage.</span><div class="price">Rp 2.000.000</div></div>
+    </div>
+    <p style="margin-top:22px"><a class="btn ghost" href="#reserve" data-k="floor_cta">VIEW FLOOR PLAN &amp; PICK A TABLE</a></p>
+  </section>
+
+  <section id="info">
+    <h2 class="sec" data-k="sec_info">INFO</h2>
+    <div class="info">
+      <div><small data-k="hours_l">OPENING HOURS</small><span data-k="hours_v">Every night from 10 PM</span></div>
+      <div><small data-k="loc_l">LOCATION</small>Jl. Gatot Subroto No. 94–96, Jodipan, Kec. Blimbing, Kota Malang, Jawa Timur 65118</div>
+      <div><small data-k="contact_l">CONTACT</small><a href="https://wa.me/6282332442114" style="color:inherit">0823 3244 2114</a></div>
+      <div><small data-k="dress_l">DRESS CODE</small><span data-k="dress_v">Smart casual</span></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <h3 class="h3big" data-k="ready">Ready for tonight?</h3>
+    <a class="btn" href="#reserve" data-k="reserve_now">RESERVE NOW</a>
+  </section>
+</div>
+
+<!-- ============ TICKETS ============ -->
+<div class="page" id="p-tickets" hidden>
+  <div class="hero">
+    <div class="eyebrow" data-k="tk_eyebrow">ENTRY TICKETS</div>
+    <h1>UNITY</h1>
+    <p data-k="tk_sub">Hi Five Lounge · Doors open 10 PM · Malang</p>
+  </div>
+  <main>
+    <section class="card">
+      <h2 class="sec" data-k="tk_date_h">CHOOSE A DATE</h2>
+      <div class="dates" id="t-dates"></div>
+      <h2 class="sec" data-k="tk_type_h">TICKET TYPE</h2>
+      <div id="t-tiers"></div>
+    </section>
+    <aside style="display:grid;gap:16px">
+      <div class="ticket">
+        <div class="tn">UNITY</div>
+        <div class="tm" id="t-date">—</div>
+        <div class="cut"></div>
+        <div id="t-lines"></div>
+        <div class="row" style="margin-top:8px"><span data-k="total">Total</span><span class="total" id="t-tot">Rp 0</span></div>
+      </div>
+      <div class="card">
+        <h2 class="sec" data-k="tk_details">YOUR DETAILS</h2>
+        <input id="t-nm" data-ph="ph_name" placeholder="Full name" autocomplete="name">
+        <input id="t-wa" data-ph="ph_wa" placeholder="WhatsApp number" inputmode="tel" autocomplete="tel">
+        <button class="btn block" id="t-go" style="margin-top:12px" disabled data-k="tk_order">ORDER VIA WHATSAPP</button>
+        <div class="note" data-k="tk_note">Payment is confirmed via WhatsApp. Guests must be 21+; please bring a valid ID.</div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- ============ RESERVATION ============ -->
+<div class="page" id="p-reserve" hidden>
+  <header>
+    <div class="brand">HI FIVE LOUNGE</div>
+    <div class="sub" data-k="hero_tag">VIP BEVERAGE &amp; RESTO</div>
+    <div class="pres" data-k="rv_pres">NOW BOOKING</div>
+    <div class="ev" id="r-evname">UNITY</div>
+  </header>
+  <main>
+    <section class="card" id="r-mapcard">
+      <h2 class="sec" data-k="rv_date_h">CHOOSE A DATE</h2>
+      <div class="dates" id="r-dates"></div>
+      <h2 class="sec" style="margin-top:18px" data-k="rv_table_h">CHOOSE A TABLE</h2>
+      <div class="mapwrap"><svg viewBox="40 30 840 600" id="r-map" aria-label="Club floor plan"></svg></div>
+      <div class="legend">
+        <span><i></i><b data-k="rv_avail">Available</b></span>
+        <span><i style="background:var(--gold)"></i><b data-k="rv_sel">Selected</b></span>
+        <span><i style="background:var(--booked);border-color:#55514a"></i><b data-k="rv_booked">Booked</b></span>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="card">
+        <h2 class="sec" data-k="rv_res">RESERVATION</h2>
+        <div class="sum" id="r-sum"></div>
+        <input id="r-nm" data-ph="ph_name" placeholder="Full name" autocomplete="name">
+        <input id="r-wa" data-ph="ph_wa" placeholder="WhatsApp number" inputmode="tel" autocomplete="tel">
+        <button class="btn block" id="r-go" style="margin-top:12px" disabled data-k="rv_btn">REQUEST VIA WHATSAPP</button>
+      </div>
+      <div class="card">
+        <h2 class="sec" data-k="rv_how">HOW IT WORKS</h2>
+        <ol><li data-k="rv_how1"></li><li data-k="rv_how2"></li><li data-k="rv_how3"></li></ol>
+      </div>
+      <div class="card">
+        <h2 class="sec" data-k="rv_min">MINIMUM SPEND</h2>
+        <div class="prices" id="r-prices"></div>
+      </div>
+      <div class="card" id="r-staffbox" hidden>
+        <h2 class="sec" data-k="rv_staff">STAFF MODE</h2>
+        <div class="smsg" data-k="rv_staff_hint"></div>
+        <button class="btn block ghost" id="r-edit" style="margin-top:12px"></button>
+        <button class="btn block" id="r-save" style="margin-top:8px" disabled></button>
+        <div class="smsg" id="r-smsg"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<footer>
+  <div data-k="footer">© 2026 Hi Five Lounge · Alcoholic beverages for guests aged 21 and over only.</div>
+  <button class="stafflink" id="stafflink" data-k="staff">STAFF</button>
+</footer>
+
+<script>
+/* ============ translations ============ */
+var K={
+ nav_home:['Home','Beranda'],nav_event:['Event','Acara'],nav_tickets:['Tickets','Tiket'],nav_reserve:['Reserve','Reservasi'],
+ hero_tag:['VIP BEVERAGE & RESTO','VIP BEVERAGE & RESTO'],
+ hero_sub:['NIGHTLIFE · MUSIC · BOTTLE SERVICE','HIBURAN MALAM · MUSIK · BOTTLE SERVICE'],
+ hero_p:['A night made for celebrating. Live music, DJs, and tables you can secure ahead of time.','Malam yang dibuat untuk dirayakan. Musik live, DJ, dan meja yang bisa kamu amankan dari jauh hari.'],
+ cta_reserve:['RESERVE A TABLE','PESAN MEJA'],cta_event:['VIEW EVENT','LIHAT EVENT'],
+ sec_event:['EVENT','ACARA'],res_collective:['RESIDENT COLLECTIVE','KOLEKTIF RESIDEN'],
+ unity_meta:['Every Saturday night · Line-up to be announced','Setiap Sabtu malam · Line-up akan diumumkan'],
+ buy_tickets:['BUY UNITY TICKETS','BELI TIKET UNITY'],sec_upcoming:['UPCOMING','SEGERA HADIR'],
+ dolls_meta:['Sunday, 27 December 2026 · Doors open 10 PM · Hi Five Lounge','Minggu, 27 Desember 2026 · Buka 22.00 · Hi Five Lounge'],
+ dolls_cta:['RESERVE A TABLE FOR DOLLS','PESAN MEJA UNTUK DOLLS'],
+ sec_tables:['TABLE OPTIONS','PILIHAN MEJA'],choose_spot:['Choose your spot','Pilih posisimu'],
+ t_table:['Table','Meja'],t_table_d:['4 pax, close to the stage and dance floor.','4 pax, dekat stage dan area dance.'],one_bottle:['1 bottle','1 botol'],
+ t_m:['Sofa Medium','Sofa Medium'],t_m_d:['6 pax, comfortable for small groups.','6 pax, nyaman untuk grup kecil.'],
+ t_l:['Sofa Large','Sofa Large'],t_l_d:['8 pax, U-shaped sofa with plenty of space.','8 pax, sofa U dengan ruang luas.'],
+ t_v:['VVIP','VVIP'],t_v_d:['15 pax, private area next to the stage.','15 pax, area privat dekat stage.'],
+ floor_cta:['VIEW FLOOR PLAN & PICK A TABLE','LIHAT DENAH & PILIH MEJA'],
+ sec_info:['INFO','INFO'],hours_l:['OPENING HOURS','JAM BUKA'],hours_v:['Every night from 10 PM','Setiap malam mulai 22.00'],
+ loc_l:['LOCATION','LOKASI'],contact_l:['CONTACT','KONTAK'],dress_l:['DRESS CODE','KODE DRESS'],dress_v:['Smart casual','Smart casual'],
+ ready:['Ready for tonight?','Siap untuk malam ini?'],reserve_now:['RESERVE NOW','RESERVASI SEKARANG'],
+ footer:['© 2026 Hi Five Lounge · Alcoholic beverages for guests aged 21 and over only.','© 2026 Hi Five Lounge · Minuman beralkohol hanya untuk usia 21 tahun ke atas.'],
+ staff:['STAFF','STAF'],
+ tk_eyebrow:['ENTRY TICKETS','TIKET MASUK'],tk_sub:['Hi Five Lounge · Doors open 10 PM · Malang','Hi Five Lounge · Buka 22.00 · Malang'],
+ tk_date_h:['CHOOSE A DATE','PILIH TANGGAL'],tk_type_h:['TICKET TYPE','JENIS TIKET'],tk_details:['YOUR DETAILS','DATA PEMESAN'],
+ tk_order:['ORDER VIA WHATSAPP','PESAN VIA WHATSAPP'],
+ tk_note:['Payment is confirmed via WhatsApp. Guests must be 21+; please bring a valid ID.','Pembayaran dikonfirmasi lewat WhatsApp. Usia 21 tahun ke atas, bawa KTP.'],
+ tier_eb:['Early Bird','Early Bird'],tier_eb_d:['Limited, while quota lasts','Terbatas, selama kuota ada'],
+ tier_rg:['Regular','Reguler'],tier_rg_d:['Standard entry','Tiket masuk standar'],
+ tier_gp:['Group (4 people)','Grup (4 orang)'],tier_gp_d:['Save more with a group','Hemat untuk rombongan'],
+ ph_name:['Full name','Nama lengkap'],ph_wa:['WhatsApp number','Nomor WhatsApp'],
+ no_tickets:['No tickets selected','Belum ada tiket dipilih'],total:['Total','Total'],doors:['10 PM','22.00'],
+ rv_pres:['NOW BOOKING','RESERVASI UNTUK'],rv_date_h:['CHOOSE A DATE','PILIH TANGGAL'],rv_table_h:['CHOOSE A TABLE','PILIH MEJA'],
+ rv_avail:['Available','Tersedia'],rv_sel:['Selected','Dipilih'],rv_booked:['Booked','Sudah dibooking'],rv_res:['RESERVATION','RESERVASI'],
+ rv_tap:['Tap a table on the floor plan to select it.','Ketuk meja di denah untuk memilih.'],
+ rv_btn:['REQUEST VIA WHATSAPP','AJUKAN VIA WHATSAPP'],rv_how:['HOW IT WORKS','CARA KERJANYA'],
+ rv_how1:['Send your request via WhatsApp.','Kirim permintaan lewat WhatsApp.'],
+ rv_how2:['We hold your table for 2 hours and send the payment details.','Kami tahan mejamu selama 2 jam dan kirim detail pembayaran.'],
+ rv_how3:['Pay the deposit to confirm. It is deducted from your final bill.','Bayar deposit untuk konfirmasi. Deposit dipotong dari tagihan akhir.'],
+ rv_min:['MINIMUM SPEND','MINIMUM SPEND'],rv_staff:['STAFF MODE','MODE STAF'],
+ rv_staff_hint:['Turn on edit mode, tap tables to mark them booked or free for the selected date, then save.','Aktifkan mode edit, ketuk meja untuk menandai sudah dibooking atau kosong di tanggal terpilih, lalu simpan.'],
+ rv_edit:['EDIT AVAILABILITY','UBAH KETERSEDIAAN'],rv_editing:['DONE EDITING','SELESAI MENGUBAH'],
+ rv_save:['SAVE CHANGES','SIMPAN PERUBAHAN'],rv_saved:['Saved.','Tersimpan.'],
+ lt_T:['Table','Meja'],lt_M:['Sofa Medium','Sofa Medium'],lt_L:['Sofa Large','Sofa Large'],lt_X:['Sofa XLarge','Sofa XLarge'],lt_V:['VVIP','VVIP'],lt_B:['Bar Table','Meja Bar'],
+ rv_upto:['up to','hingga'],rv_minsp:['Minimum spend','Minimum spend'],rv_dep:['Deposit','Deposit']
+};
+var LANG='en';try{LANG=localStorage.getItem('hfl_lang')||'en'}catch(e){}
+function T(k){var e=K[k];return e?(LANG==='id'?e[1]:e[0]):k}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-k]').forEach(function(el){el.textContent=T(el.dataset.k)});
+  document.querySelectorAll('[data-ph]').forEach(function(el){el.placeholder=T(el.dataset.ph)});
+  document.getElementById('lang').textContent=LANG==='id'?'EN':'ID';
+}
+function setLang(){
+  LANG=LANG==='id'?'en':'id';
+  try{localStorage.setItem('hfl_lang',LANG)}catch(e){}
+  applyLang();renderTickets();renderReserve();
+}
+
+/* ============ data ============ */
+var WA='6282332442114';
+var EVENTS=[{d:'2026-12-12',ev:'UNITY'},{d:'2026-12-19',ev:'UNITY'},{d:'2026-12-26',ev:'UNITY'},{d:'2026-12-27',ev:'DOLLS'}];
+var DN={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],id:['Min','Sen','Sel','Rab','Kam','Jum','Sab']};
+var MN={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],id:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']};
+function pd(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function fmtDate(d){return DN[LANG][d.getDay()]+', '+d.getDate()+' '+MN[LANG][d.getMonth()]+' '+d.getFullYear()}
+function rp(n){return 'Rp '+n.toLocaleString('id-ID')}
+
+/* ============ router ============ */
+var PAGES=['home','tickets','reserve'];
+function route(){
+  var h=(location.hash||'#home').slice(1);
+  var page=PAGES.indexOf(h)>-1?h:'home';
+  var anchor=PAGES.indexOf(h)>-1?'':h;
+  PAGES.forEach(function(p){document.getElementById('p-'+p).hidden=(p!==page)});
+  document.querySelectorAll('.navlinks a[data-page]').forEach(function(a){a.classList.toggle('on',a.dataset.page===page)});
+  if(anchor){
+    var el=document.getElementById(anchor);
+    if(el){setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
+  }
+  window.scrollTo({top:0,behavior:'auto'});
+}
+window.addEventListener('hashchange',route);
+
+/* ============ page 2: tickets ============ */
+var TIERS=[
+ {id:'eb',n:'tier_eb',d:'tier_eb_d',p:75000},
+ {id:'rg',n:'tier_rg',d:'tier_rg_d',p:100000},
+ {id:'gp',n:'tier_gp',d:'tier_gp_d',p:340000}
+];
+var tDates=EVENTS.filter(function(e){return e.ev==='UNITY'});
+var tDi=0,tQ={eb:0,rg:0,gp:0};
+var tNm=document.getElementById('t-nm'),tWa=document.getElementById('t-wa'),tGo=document.getElementById('t-go');
+function tTotal(){return TIERS.reduce(function(s,t){return s+tQ[t.id]*t.p},0)}
+function buildTiers(){
+  var box=document.getElementById('t-tiers');box.innerHTML='';
+  TIERS.forEach(function(t){
+    var r=document.createElement('div');r.className='tier';
+    r.innerHTML='<div><b>'+T(t.n)+'</b><small>'+T(t.d)+'</small><div class="pr">'+rp(t.p)+'</div></div>'+
+      '<div class="qty"><button aria-label="decrease">&minus;</button><span id="tq-'+t.id+'">0</span><button aria-label="increase">+</button></div>';
+    var b=r.querySelectorAll('button');
+    b[0].onclick=function(){tQ[t.id]=Math.max(0,tQ[t.id]-1);renderTickets()};
+    b[1].onclick=function(){tQ[t.id]=Math.min(10,tQ[t.id]+1);renderTickets()};
+    box.appendChild(r);
+  });
+}
+function renderTickets(){
+  var dEl=document.getElementById('t-dates');dEl.innerHTML='';
+  tDates.forEach(function(e,i){
+    var d=pd(e.d),b=document.createElement('button');
+    b.className='date'+(i===tDi?' on':'');
+    b.innerHTML='<b>'+DN[LANG][d.getDay()]+'</b>'+d.getDate()+' '+MN[LANG][d.getMonth()];
+    b.onclick=function(){tDi=i;renderTickets()};
+    dEl.appendChild(b);
+  });
+  buildTiers();
+  document.getElementById('t-date').textContent=fmtDate(pd(tDates[tDi].d))+' · '+T('doors');
+  TIERS.forEach(function(t){var s=document.getElementById('tq-'+t.id);if(s)s.textContent=tQ[t.id]});
+  var sel=TIERS.filter(function(t){return tQ[t.id]>0});
+  document.getElementById('t-lines').innerHTML=sel.length
+    ? sel.map(function(t){return '<div class="row"><span>'+tQ[t.id]+'× '+T(t.n)+'</span><span>'+rp(tQ[t.id]*t.p)+'</span></div>'}).join('')
+    : '<div class="row"><span>'+T('no_tickets')+'</span><span></span></div>';
+  document.getElementById('t-tot').textContent=rp(tTotal());
+  tGo.disabled=!(tTotal()>0&&tNm.value.trim()&&tWa.value.trim().length>=8);
+}
+tNm.oninput=tWa.oninput=function(){renderTickets()};
+tGo.onclick=function(){
+  var list=TIERS.filter(function(t){return tQ[t.id]>0}).map(function(t){return tQ[t.id]+'× '+T(t.n)}).join(', ');
+  var msg=LANG==='id'
+    ?'Halo Hi Five Lounge, saya '+tNm.value.trim()+' ('+tWa.value.trim()+'). Saya ingin pesan tiket UNITY untuk '+fmtDate(pd(tDates[tDi].d))+': '+list+'. Total '+rp(tTotal())+'.'
+    :'Hello Hi Five Lounge, I’m '+tNm.value.trim()+' ('+tWa.value.trim()+'). I’d like to order UNITY tickets for '+fmtDate(pd(tDates[tDi].d))+': '+list+'. Total '+rp(tTotal())+'.';
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+};
+
+/* ============ page 3: reservation ============ */
+var TYPES={T:{pax:4,min:0,dep:250000},M:{pax:6,min:1000000,dep:500000},L:{pax:8,min:1500000,dep:750000},X:{pax:10,min:2000000,dep:1000000},V:{pax:15,min:2000000,dep:1000000},B:{pax:4,min:0,dep:250000}};
+function minTxt(t){return t.min?rp(t.min):T('one_bottle')}
+var ITEMS=[
+ {id:'VVIP',t:'V',r:[585,55,63,110]},
+ {id:'T-1',t:'T',d:[286,210]},{id:'T-2',t:'T',d:[512,210]},{id:'T-3',t:'T',d:[286,280]},{id:'T-4',t:'T',d:[361,280]},{id:'T-5',t:'T',d:[436,280]},{id:'T-6',t:'T',d:[512,280]},
+ {id:'T-7',t:'T',d:[645,407]},{id:'T-8',t:'T',d:[612,443]},{id:'T-9',t:'T',d:[644,478]},{id:'T-10',t:'T',d:[612,513]},
+ {id:'B-1',t:'B',r:[828,123,30,75]},{id:'B-2',t:'B',r:[764,215,71,31]},{id:'B-3',t:'B',d:[726,232],s:18},{id:'B-4',t:'B',d:[674,232],s:18},
+ {id:'S-1',t:'M',r:[585,248,60,52]},{id:'S-2',t:'M',r:[585,311,60,52]},{id:'S-3',t:'M',r:[470,328,67,57]},{id:'S-6',t:'M',r:[260,328,65,57]},
+ {id:'S-11',t:'M',r:[470,411,67,57]},{id:'S-13',t:'M',r:[260,411,65,57]},
+ {id:'S-5',t:'L',r:[340,320,115,65]},{id:'S-12',t:'L',r:[340,404,115,64]},{id:'S-10',t:'L',r:[164,492,96,55]},{id:'S-9',t:'L',r:[268,492,97,55]},{id:'S-8',t:'L',r:[372,492,98,55]},
+ {id:'S-7',t:'X',r:[477,492,98,55]}
+];
+var FIXED=[{n:'STAGE',r:[83,55,480,70],big:1},{n:'',r:[83,125,137,280]},{n:'DJ STAGE',r:[337,163,130,39]},{n:'BAR',r:[662,55,100,63]},{n:'CASHIER',r:[772,55,63,47]},{n:'TOILET',r:[94,447,54,41]},{n:'F.O.H',r:[164,551,96,56]}];
+var NS='http://www.w3.org/2000/svg';
+var SVG=document.getElementById('r-map'),rEls={};
+function svgEl(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||SVG).appendChild(e);return e}
+function buildMap(){
+  svgEl('rect',{x:44,y:34,width:832,height:592,rx:22,fill:'#0d0c0a',stroke:'#3a3426','stroke-width':2});
+  FIXED.forEach(function(f){
+    var x=f.r[0],y=f.r[1],w=f.r[2],h=f.r[3];
+    svgEl('rect',{x:x,y:y,width:w,height:h,rx:3,'class':'fix'});
+    if(f.n){
+      var t=svgEl('text',{x:x+w/2,y:y+h/2+5,'class':'fixt'});t.textContent=f.n;
+      if(f.big){t.setAttribute('style','font-size:22px;fill:#c9a24b;letter-spacing:.2em');t.setAttribute('y',y+h/2+8)}
+    }
+  });
+  ITEMS.forEach(function(it){
+    var g=svgEl('g',{'class':'tb'}),cx,cy;
+    if(it.r){cx=it.r[0]+it.r[2]/2;cy=it.r[1]+it.r[3]/2;svgEl('rect',{x:it.r[0],y:it.r[1],width:it.r[2],height:it.r[3],rx:5,'class':'sh'},g)}
+    else{cx=it.d[0];cy=it.d[1];var s=it.s||24;svgEl('rect',{x:cx-s,y:cy-s,width:s*2,height:s*2,rx:3,'class':'sh',transform:'rotate(45 '+cx+' '+cy+')'},g)}
+    svgEl('text',{x:cx,y:cy+(it.t==='B'?4:2)},g).textContent=it.id;
+    if(it.t!=='B'&&it.id!=='VVIP')svgEl('text',{x:cx,y:cy+14,'class':'t2'},g).textContent=TYPES[it.t].pax+' pax';
+    g.addEventListener('click',function(){rPick(it.id)});
+    rEls[it.id]=g;
+  });
+}
+var STATE={};try{STATE=JSON.parse(localStorage.getItem('hfl_avail')||'{}')}catch(e){STATE={}}
+var rDi=0,rSel=null,staff=false,editing=false,dirty=false;
+var rSum=document.getElementById('r-sum'),rGo=document.getElementById('r-go'),rNm=document.getElementById('r-nm'),rWa=document.getElementById('r-wa');
+function rKey(){return EVENTS[rDi].d}
+function isBooked(id){return (STATE[rKey()]||[]).indexOf(id)>-1}
+function rPick(id){
+  if(staff&&editing){
+    var a=STATE[rKey()]=STATE[rKey()]||[],i=a.indexOf(id);
+    if(i<0){a.push(id)}else{a.splice(i,1)}
+    dirty=true;rSel=null;renderReserve();return;
+  }
+  if(isBooked(id))return;
+  rSel=id;renderReserve();
+}
+function renderReserve(){
+  var dEl=document.getElementById('r-dates');dEl.innerHTML='';
+  EVENTS.forEach(function(e,i){
+    var d=pd(e.d),b=document.createElement('button');
+    b.className='date'+(i===rDi?' on':'');
+    b.innerHTML='<b>'+DN[LANG][d.getDay()]+'</b>'+d.getDate()+' '+MN[LANG][d.getMonth()]+'<em>'+e.ev+'</em>';
+    b.onclick=function(){rDi=i;rSel=null;renderReserve()};
+    dEl.appendChild(b);
+  });
+  var ev=document.getElementById('r-evname');
+  ev.textContent=EVENTS[rDi].ev;
+  ev.className='ev'+(EVENTS[rDi].ev==='DOLLS'?' dolls':'');
+  document.getElementById('r-mapcard').classList.toggle('edit',staff&&editing);
+  ITEMS.forEach(function(it){
+    var g=rEls[it.id];if(!g)return;
+    g.classList.toggle('booked',isBooked(it.id));
+    g.classList.toggle('sel',it.id===rSel);
+  });
+  if(rSel){
+    var it=ITEMS.filter(function(x){return x.id===rSel})[0],ty=TYPES[it.t];
+    rSum.innerHTML='<strong>'+it.id+'</strong>'+T('lt_'+it.t)+' · '+T('rv_upto')+' '+ty.pax+' pax<br>'+T('rv_minsp')+': '+minTxt(ty)+'<br>'+T('rv_dep')+': '+rp(ty.dep)+'<br>'+fmtDate(pd(rKey()));
+  }else{
+    rSum.textContent=T('rv_tap');
+  }
+  document.getElementById('r-prices').innerHTML=['T','M','L','V'].map(function(k){
+    return '<div>'+T('lt_'+k)+' · '+TYPES[k].pax+' pax<span>'+minTxt(TYPES[k])+'<br>'+T('rv_dep')+' '+rp(TYPES[k].dep)+'</span></div>';
+  }).join('');
+  var ed=document.getElementById('r-edit'),sv=document.getElementById('r-save');
+  ed.textContent=T(editing?'rv_editing':'rv_edit');
+  sv.textContent=T('rv_save');
+  sv.disabled=!dirty;
+  rGo.disabled=!(rSel&&rNm.value.trim()&&rWa.value.trim().length>=8);
+}
+rNm.oninput=rWa.oninput=function(){renderReserve()};
+rGo.onclick=function(){
+  var it=ITEMS.filter(function(x){return x.id===rSel})[0],ty=TYPES[it.t],n=rNm.value.trim(),w=rWa.value.trim();
+  var msg=LANG==='id'
+    ?'Halo Hi Five Lounge, saya '+n+' ('+w+'). Saya ingin reservasi '+it.id+' ('+T('lt_'+it.t)+', '+ty.pax+' pax, min. spend '+minTxt(ty)+', deposit '+rp(ty.dep)+') pada '+fmtDate(pd(rKey()))+', acara '+EVENTS[rDi].ev+'.'
+    :'Hello Hi Five Lounge, I’m '+n+' ('+w+'). I’d like to reserve '+it.id+' ('+T('lt_'+it.t)+', '+ty.pax+' pax, min. spend '+minTxt(ty)+', deposit '+rp(ty.dep)+') on '+fmtDate(pd(rKey()))+', '+EVENTS[rDi].ev+' event.';
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+};
+document.getElementById('stafflink').onclick=function(){
+  staff=!staff;editing=false;
+  document.getElementById('r-staffbox').hidden=!staff;
+  document.getElementById('r-smsg').textContent='';
+  renderReserve();
+  if(staff)location.hash='#reserve';
+};
+document.getElementById('r-edit').onclick=function(){editing=!editing;rSel=null;renderReserve()};
+document.getElementById('r-save').onclick=function(){
+  try{localStorage.setItem('hfl_avail',JSON.stringify(STATE))}catch(e){}
+  dirty=false;
+  document.getElementById('r-smsg').textContent=T('rv_saved');
+  renderReserve();
+};
+
+/* ============ boot ============ */
+buildMap();
+applyLang();
+renderTickets();
+renderReserve();
+route();
+</script>
+</body>
+</html>
