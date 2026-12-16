@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hi Five Lounge · VIP Beverage &amp; Resto</title>
 <meta name="description" content="Hi Five Lounge, Malang. Nightlife, live music, bottle service. Buy UNITY tickets and reserve tables online.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0a0a;--card:#141210;--line:#2a2418;--gold:#c9a24b;--gold2:#e8c978;--text:#f3ede0;--mute:#9a907c;--booked:#3a3835;color-scheme:dark}
@@ -42,6 +43,16 @@ input:focus{outline:none;border-color:var(--gold)}
 .date b{display:block;font-size:11px;color:var(--mute);font-weight:500}
 .date em{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--gold2);margin-top:2px}
 .date.on{border-color:var(--gold);background:#2a2110}
+
+/* ---------- mobile bottom nav ---------- */
+.mobbar{display:none}
+@media(max-width:640px){
+  .mobbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,10,10,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .mobbar a{flex:1;text-align:center;padding:9px 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none;border-radius:8px}
+  .mobbar a.on{color:var(--gold2);background:#1a1608}
+  body{padding-bottom:54px}
+  footer{padding-bottom:84px}
+}
 
 /* ---------- page 1: home ---------- */
 #p-home .hero{text-align:center;padding:90px 20px 100px;background:radial-gradient(700px 380px at 50% 0,#33270f,transparent),var(--bg)}
@@ -188,7 +199,9 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:28px 20px 40px
       <div class="card"><b data-k="t_table">Table</b><span data-k="t_table_d">4 pax, close to the stage and dance floor.</span><div class="price" data-k="one_bottle">1 bottle</div></div>
       <div class="card"><b data-k="t_m">Sofa Medium</b><span data-k="t_m_d">6 pax, comfortable for small groups.</span><div class="price">Rp 1.000.000</div></div>
       <div class="card"><b data-k="t_l">Sofa Large</b><span data-k="t_l_d">8 pax, U-shaped sofa with plenty of space.</span><div class="price">Rp 1.500.000</div></div>
+      <div class="card"><b data-k="t_x">Sofa XLarge</b><span data-k="t_x_d">10 pax, long sofa facing the stage.</span><div class="price">Rp 2.000.000</div></div>
       <div class="card"><b data-k="t_v">VVIP</b><span data-k="t_v_d">15 pax, private area next to the stage.</span><div class="price">Rp 2.000.000</div></div>
+      <div class="card"><b data-k="t_b">Bar Table</b><span data-k="t_b_d">4 pax, high table near the bar.</span><div class="price" data-k="one_bottle">1 bottle</div></div>
     </div>
     <p style="margin-top:22px"><a class="btn ghost" href="#reserve" data-k="floor_cta">VIEW FLOOR PLAN &amp; PICK A TABLE</a></p>
   </section>
@@ -289,6 +302,13 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:28px 20px 40px
   </main>
 </div>
 
+<nav class="mobbar" aria-label="Mobile">
+  <a href="#home" data-page="home" data-k="nav_home">Home</a>
+  <a href="#event" data-k="nav_event">Event</a>
+  <a href="#tickets" data-page="tickets" data-k="nav_tickets">Tickets</a>
+  <a href="#reserve" data-page="reserve" data-k="nav_reserve">Reserve</a>
+</nav>
+
 <footer>
   <div data-k="footer">© 2026 Hi Five Lounge · Alcoholic beverages for guests aged 21 and over only.</div>
   <button class="stafflink" id="stafflink" data-k="staff">STAFF</button>
@@ -312,6 +332,9 @@ var K={
  t_m:['Sofa Medium','Sofa Medium'],t_m_d:['6 pax, comfortable for small groups.','6 pax, nyaman untuk grup kecil.'],
  t_l:['Sofa Large','Sofa Large'],t_l_d:['8 pax, U-shaped sofa with plenty of space.','8 pax, sofa U dengan ruang luas.'],
  t_v:['VVIP','VVIP'],t_v_d:['15 pax, private area next to the stage.','15 pax, area privat dekat stage.'],
+ t_x:['Sofa XLarge','Sofa XLarge'],t_x_d:['10 pax, long sofa facing the stage.','10 pax, sofa panjang menghadap stage.'],
+ t_b:['Bar Table','Meja Bar'],t_b_d:['4 pax, high table near the bar.','4 pax, meja tinggi dekat bar.'],
+ no_dates:['No upcoming dates yet — chat us on WhatsApp for this week\'s schedule.','Belum ada jadwal terbaru — chat kami di WhatsApp untuk jadwal minggu ini.'],
  floor_cta:['VIEW FLOOR PLAN & PICK A TABLE','LIHAT DENAH & PILIH MEJA'],
  sec_info:['INFO','INFO'],hours_l:['OPENING HOURS','JAM BUKA'],hours_v:['Every night from 10 PM','Setiap malam mulai 22.00'],
  loc_l:['LOCATION','LOKASI'],contact_l:['CONTACT','KONTAK'],dress_l:['DRESS CODE','KODE DRESS'],dress_v:['Smart casual','Smart casual'],
@@ -358,6 +381,8 @@ function setLang(){
 /* ============ data ============ */
 var WA='6282332442114';
 var EVENTS=[{d:'2026-12-12',ev:'UNITY'},{d:'2026-12-19',ev:'UNITY'},{d:'2026-12-26',ev:'UNITY'},{d:'2026-12-27',ev:'DOLLS'}];
+var _today=new Date();_today.setHours(0,0,0,0);
+EVENTS=EVENTS.filter(function(e){return pd(e.d)>=_today});
 var DN={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],id:['Min','Sen','Sel','Rab','Kam','Jum','Sab']};
 var MN={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],id:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']};
 function pd(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
@@ -371,7 +396,7 @@ function route(){
   var page=PAGES.indexOf(h)>-1?h:'home';
   var anchor=PAGES.indexOf(h)>-1?'':h;
   PAGES.forEach(function(p){document.getElementById('p-'+p).hidden=(p!==page)});
-  document.querySelectorAll('.navlinks a[data-page]').forEach(function(a){a.classList.toggle('on',a.dataset.page===page)});
+  document.querySelectorAll('.navlinks a[data-page], .mobbar a[data-page]').forEach(function(a){a.classList.toggle('on',a.dataset.page===page)});
   if(anchor){
     var el=document.getElementById(anchor);
     if(el){setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
@@ -404,6 +429,13 @@ function buildTiers(){
 }
 function renderTickets(){
   var dEl=document.getElementById('t-dates');dEl.innerHTML='';
+  if(!tDates.length){
+    dEl.innerHTML='<p style="color:var(--mute);font-size:13px;margin:4px 0">'+T('no_dates')+'</p>';
+    document.getElementById('t-date').textContent='—';
+    document.getElementById('t-lines').innerHTML='<div class="row"><span>'+T('no_tickets')+'</span><span></span></div>';
+    document.getElementById('t-tot').textContent=rp(0);
+    tGo.disabled=true;return;
+  }
   tDates.forEach(function(e,i){
     var d=pd(e.d),b=document.createElement('button');
     b.className='date'+(i===tDi?' on':'');
@@ -473,6 +505,7 @@ var rSum=document.getElementById('r-sum'),rGo=document.getElementById('r-go'),rN
 function rKey(){return EVENTS[rDi].d}
 function isBooked(id){return (STATE[rKey()]||[]).indexOf(id)>-1}
 function rPick(id){
+  if(!EVENTS.length)return;
   if(staff&&editing){
     var a=STATE[rKey()]=STATE[rKey()]||[],i=a.indexOf(id);
     if(i<0){a.push(id)}else{a.splice(i,1)}
@@ -483,6 +516,16 @@ function rPick(id){
 }
 function renderReserve(){
   var dEl=document.getElementById('r-dates');dEl.innerHTML='';
+  if(!EVENTS.length){
+    dEl.innerHTML='<p style="color:var(--mute);font-size:13px;margin:4px 0">'+T('no_dates')+'</p>';
+    document.getElementById('r-evname').textContent='—';
+    rSum.textContent=T('no_dates');
+    document.getElementById('r-prices').innerHTML=pricesHTML();
+    document.getElementById('r-edit').textContent=T('rv_edit');
+    document.getElementById('r-save').textContent=T('rv_save');
+    document.getElementById('r-save').disabled=true;
+    rGo.disabled=true;return;
+  }
   EVENTS.forEach(function(e,i){
     var d=pd(e.d),b=document.createElement('button');
     b.className='date'+(i===rDi?' on':'');
@@ -505,9 +548,7 @@ function renderReserve(){
   }else{
     rSum.textContent=T('rv_tap');
   }
-  document.getElementById('r-prices').innerHTML=['T','M','L','V'].map(function(k){
-    return '<div>'+T('lt_'+k)+' · '+TYPES[k].pax+' pax<span>'+minTxt(TYPES[k])+'<br>'+T('rv_dep')+' '+rp(TYPES[k].dep)+'</span></div>';
-  }).join('');
+  document.getElementById('r-prices').innerHTML=pricesHTML();
   var ed=document.getElementById('r-edit'),sv=document.getElementById('r-save');
   ed.textContent=T(editing?'rv_editing':'rv_edit');
   sv.textContent=T('rv_save');
@@ -538,6 +579,12 @@ document.getElementById('r-save').onclick=function(){
 };
 
 /* ============ boot ============ */
+function pricesHTML(){
+  return ['T','M','L','X','V','B'].map(function(k){
+    return '<div>'+T('lt_'+k)+' · '+TYPES[k].pax+' pax<span>'+minTxt(TYPES[k])+'<br>'+T('rv_dep')+' '+rp(TYPES[k].dep)+'</span></div>';
+  }).join('');
+}
+if(pd('2026-12-27')<_today)document.getElementById('schedule').hidden=true;
 buildMap();
 applyLang();
 renderTickets();
