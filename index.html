@@ -41,7 +41,7 @@ input:focus{outline:none;border-color:var(--gold)}
 .dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .date{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;text-align:center;font:inherit}
 .date b{display:block;font-size:11px;color:var(--mute);font-weight:500}
-.date em{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--gold2);margin-top:2px}
+.date em{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--gold2);margin-top:2px;white-space:nowrap}
 .date.on{border-color:var(--gold);background:#2a2110}
 
 /* ---------- mobile bottom nav ---------- */
@@ -74,6 +74,10 @@ input:focus{outline:none;border-color:var(--gold)}
 .info small{display:block;color:var(--mute);letter-spacing:.2em;font-size:11px}
 .final{text-align:center;border-top:1px solid var(--line)}
 .dolls{margin-top:16px;background:linear-gradient(160deg,#241018,var(--card));border:1px solid var(--line);border-radius:18px;padding:32px 24px;text-align:center}
+.xmas{margin-top:16px;background:linear-gradient(160deg,#0b1723,var(--card));border:1px solid var(--line);border-radius:18px;padding:32px 24px;text-align:center}
+.xmas .big{font-family:Cinzel,Georgia,serif;font-size:clamp(28px,7vw,62px);font-weight:700;letter-spacing:.1em;color:#e4f3ff;line-height:1.05;margin:10px 0 6px}
+.xmas .ed{font-family:Cinzel,Georgia,serif;font-size:clamp(13px,2.2vw,19px);letter-spacing:.22em;color:#8fc7f0;text-transform:uppercase;margin-bottom:14px}
+.xmas .meta{color:var(--mute);margin:0 0 20px}
 .dolls .big{font-family:Cinzel,Georgia,serif;font-size:clamp(40px,11vw,76px);font-weight:700;letter-spacing:.14em;color:#ff5c8a;line-height:1;margin:8px 0}
 .lu{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 8px}
 .lu span{border:1px solid var(--gold);border-radius:999px;padding:7px 18px;font-size:14px;color:var(--gold2)}
@@ -115,6 +119,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:28px 20px 40px
 #p-reserve .pres{margin-top:18px;font-size:12px;color:var(--mute);letter-spacing:.2em}
 #p-reserve .ev{font-family:Cinzel,Georgia,serif;font-size:34px;font-weight:700;letter-spacing:.12em;color:#fff;margin-top:2px}
 #p-reserve .ev.dolls{color:#ff5c8a}
+#p-reserve .ev.long{font-size:clamp(20px,5.2vw,30px);letter-spacing:.08em}
+#p-reserve .ev.xmas{color:#9fd4f7}
 #p-reserve main{max-width:1100px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:1fr}
 @media(min-width:900px){#p-reserve main{grid-template-columns:1.7fr 1fr}}
 .mapwrap{overflow-x:auto}
@@ -183,6 +189,14 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:28px 20px 40px
 
   <section id="schedule" style="padding-top:0">
     <h2 class="sec" data-k="sec_upcoming">UPCOMING</h2>
+    <div class="xmas" id="xmas-card">
+      <div class="eyebrow" data-k="xmas_pres">UNITY COLLECTIVE · RUMOROVERHEAD · HAZE CIRCLE</div>
+      <div class="big">ONE LAST DANCE</div>
+      <div class="ed" data-k="xmas_ed">Christmas Edition</div>
+      <div class="meta" data-k="xmas_meta">Friday &amp; Saturday, 18–19 December 2026 · Doors open 10 PM · Hi Five Lounge</div>
+      <p style="color:#cfc6b2;margin:0 0 22px;font-size:14px" data-k="xmas_line">One final celebration before the holidays — three collectives, one dance floor.</p>
+      <p style="margin:0"><a class="btn" href="#reserve" data-k="xmas_cta">RESERVE A TABLE FOR ONE LAST DANCE</a></p>
+    </div>
     <div class="dolls">
       <div class="eyebrow">RUMOROVERHEAD PRESENTS</div>
       <div class="big">DOLLS</div>
@@ -327,6 +341,11 @@ var K={
  buy_tickets:['BUY UNITY TICKETS','BELI TIKET UNITY'],sec_upcoming:['UPCOMING','SEGERA HADIR'],
  dolls_meta:['Sunday, 27 December 2026 · Doors open 10 PM · Hi Five Lounge','Minggu, 27 Desember 2026 · Buka 22.00 · Hi Five Lounge'],
  dolls_cta:['RESERVE A TABLE FOR DOLLS','PESAN MEJA UNTUK DOLLS'],
+ xmas_pres:['UNITY COLLECTIVE · RUMOROVERHEAD · HAZE CIRCLE','UNITY COLLECTIVE · RUMOROVERHEAD · HAZE CIRCLE'],
+ xmas_ed:['Christmas Edition','Christmas Edition'],
+ xmas_meta:['Friday & Saturday, 18–19 December 2026 · Doors open 10 PM · Hi Five Lounge','Jumat & Sabtu, 18–19 Desember 2026 · Buka 22.00 · Hi Five Lounge'],
+ xmas_line:['One final celebration before the holidays — three collectives, one dance floor.','Satu perayaan terakhir sebelum libur — tiga kolektif, satu dance floor.'],
+ xmas_cta:['RESERVE A TABLE FOR ONE LAST DANCE','PESAN MEJA UNTUK ONE LAST DANCE'],
  sec_tables:['TABLE OPTIONS','PILIHAN MEJA'],choose_spot:['Choose your spot','Pilih posisimu'],
  t_table:['Table','Meja'],t_table_d:['4 pax, close to the stage and dance floor.','4 pax, dekat stage dan area dance.'],one_bottle:['1 bottle','1 botol'],
  t_m:['Sofa Medium','Sofa Medium'],t_m_d:['6 pax, comfortable for small groups.','6 pax, nyaman untuk grup kecil.'],
@@ -380,7 +399,7 @@ function setLang(){
 
 /* ============ data ============ */
 var WA='6282332442114';
-var EVENTS=[{d:'2026-12-12',ev:'UNITY'},{d:'2026-12-19',ev:'UNITY'},{d:'2026-12-26',ev:'UNITY'},{d:'2026-12-27',ev:'DOLLS'}];
+var EVENTS=[{d:'2026-12-18',ev:'ONE LAST DANCE'},{d:'2026-12-19',ev:'ONE LAST DANCE'},{d:'2026-12-26',ev:'UNITY'},{d:'2026-12-27',ev:'DOLLS'}];
 var _today=new Date();_today.setHours(0,0,0,0);
 EVENTS=EVENTS.filter(function(e){return pd(e.d)>=_today});
 var DN={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],id:['Min','Sen','Sel','Rab','Kam','Jum','Sab']};
@@ -535,7 +554,7 @@ function renderReserve(){
   });
   var ev=document.getElementById('r-evname');
   ev.textContent=EVENTS[rDi].ev;
-  ev.className='ev'+(EVENTS[rDi].ev==='DOLLS'?' dolls':'');
+  ev.className='ev'+(EVENTS[rDi].ev==='DOLLS'?' dolls':'')+(EVENTS[rDi].ev.indexOf('ONE LAST')===0?' xmas long':'');
   document.getElementById('r-mapcard').classList.toggle('edit',staff&&editing);
   ITEMS.forEach(function(it){
     var g=rEls[it.id];if(!g)return;
@@ -585,6 +604,7 @@ function pricesHTML(){
   }).join('');
 }
 if(pd('2026-12-27')<_today)document.getElementById('schedule').hidden=true;
+if(pd('2026-12-19')<_today)document.getElementById('xmas-card').hidden=true;
 buildMap();
 applyLang();
 renderTickets();
