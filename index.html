@@ -171,6 +171,47 @@ a.igl:hover{border-bottom-color:var(--gold2)}
 #p-reserve ol{margin:0;padding-left:20px;font-size:13px;color:var(--mute);display:grid;gap:8px}
 .side{display:grid;gap:16px;align-content:start}
 .smsg{font-size:12px;color:var(--mute);margin-top:8px}
+
+/* ---------- countdown ---------- */
+.cd{margin:0 0 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,#1c1608,var(--card));border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.cd-k{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.cd-ev{font-family:Cinzel,Georgia,serif;font-size:clamp(26px,6vw,44px);font-weight:700;letter-spacing:.1em;color:var(--gold2);line-height:1.05;margin:8px 0 6px}
+.cd-dt{color:var(--mute);font-size:13px}
+.cd-n{display:flex;gap:8px}
+.cd-n>div{min-width:66px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:11px 6px;background:#0f0e0b}
+.cd-n b{display:block;font-family:Cinzel,Georgia,serif;font-size:clamp(24px,5vw,34px);font-weight:700;color:var(--gold2);line-height:1;font-variant-numeric:tabular-nums}
+.cd-n span{display:block;margin-top:7px;font-size:10px;letter-spacing:.18em;color:#a89e88}
+.cd.xmas{background:linear-gradient(135deg,#0b1723,var(--card));border-color:#1e3a52}
+.cd.xmas .cd-ev{color:#e4f3ff}
+.cd.dolls{background:linear-gradient(135deg,#241018,var(--card));border-color:#4a2030}
+.cd.dolls .cd-ev{color:#ff5c8a}
+.cd.live .cd-k{color:#ff8a5c}
+.cd.live .cd-k::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff6b3d;animation:cdpulse 1.2s ease-in-out infinite}
+@keyframes cdpulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.cd.live .cd-k::before{animation:none}}
+@media(max-width:640px){.cd{padding:18px 16px;gap:14px}.cd-n{width:100%;justify-content:space-between;gap:6px}.cd-n>div{flex:1;min-width:0;padding:9px 2px}}
+
+/* ---------- rules + faq ---------- */
+#rules{border-top:1px solid var(--line)}
+.rulesgrid{display:grid;grid-template-columns:1.25fr .9fr;gap:18px;align-items:start}
+.rulelist{margin:0;padding:0;list-style:none;counter-reset:r}
+.rulelist li{counter-increment:r;position:relative;padding:13px 0 13px 40px;border-bottom:1px solid var(--line);font-size:14px;color:#d8cfbc;line-height:1.55}
+.rulelist li:last-child{border-bottom:0}
+.rulelist li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:14px;font:600 11px/1.6 Inter,sans-serif;letter-spacing:.1em;color:var(--gold)}
+.dressbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.dressbox .h3big{font-size:20px;margin:0 0 12px}
+.dresslist{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.dresslist li{position:relative;padding-left:20px;font-size:14px;color:#d8cfbc;line-height:1.5}
+.dresslist li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:1px;background:var(--gold)}
+@media(max-width:760px){.rulesgrid{grid-template-columns:1fr}}
+#faq{border-top:1px solid var(--line)}
+#faq details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px;overflow:hidden}
+#faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:500;font-size:14px;color:var(--text);display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:52px}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"";width:12px;height:12px;flex:none;background:linear-gradient(var(--gold2),var(--gold2)) center/12px 1.5px no-repeat,linear-gradient(var(--gold2),var(--gold2)) center/1.5px 12px no-repeat}
+#faq details[open] summary{color:var(--gold2)}
+#faq details[open] summary::after{background:linear-gradient(var(--gold2),var(--gold2)) center/12px 1.5px no-repeat}
+#faq details p{margin:0;padding:0 18px 16px;font-size:14px;color:#cfc6b2;line-height:1.6}
 </style>
 </head>
 <body>
@@ -217,6 +258,19 @@ a.igl:hover{border-bottom-color:var(--gold2)}
 
   <section id="schedule" style="padding-top:0">
     <h2 class="sec" data-k="sec_upcoming">UPCOMING</h2>
+    <div class="cd" id="cd" hidden>
+      <div>
+        <div class="cd-k" id="cd-k" data-k="cd_next">NEXT EVENT</div>
+        <div class="cd-ev" id="cd-ev">UNITY</div>
+        <div class="cd-dt" id="cd-dt"></div>
+      </div>
+      <div class="cd-n" role="timer" aria-label="Countdown">
+        <div><b id="cd-dd">00</b><span data-k="cd_d">DAYS</span></div>
+        <div><b id="cd-hh">00</b><span data-k="cd_h">HRS</span></div>
+        <div><b id="cd-mm">00</b><span data-k="cd_m">MIN</span></div>
+        <div><b id="cd-ss">00</b><span data-k="cd_s">SEC</span></div>
+      </div>
+    </div>
     <div class="xmas" id="xmas-card">
       <div class="eyebrow" data-k="xmas_pres">UNITY COLLECTIVE · RUMOROVERHEAD · HAZE CIRCLE</div>
       <div class="big">ONE LAST DANCE</div>
@@ -258,6 +312,57 @@ a.igl:hover{border-bottom-color:var(--gold2)}
       <div><small data-k="contact_l">CONTACT</small><a href="https://wa.me/6282332442114" style="color:inherit">0823 3244 2114</a></div>
       <div><small data-k="dress_l">DRESS CODE</small><span data-k="dress_v">Smart casual</span></div>
     </div>
+  </section>
+
+  <section id="rules">
+    <h2 class="sec" data-k="sec_rules">RULES</h2>
+    <div class="rulesgrid">
+      <ol class="rulelist">
+        <li data-k="rule1">Using or bringing illegal substances is not allowed inside the premises.</li>
+        <li data-k="rule2">No guns, sharp objects, or other weapons are allowed inside the premises.</li>
+        <li data-k="rule3">Any damaged property will be charged to the responsible guest.</li>
+        <li data-k="rule4">Mind your personal belongings.</li>
+        <li data-k="rule5">No outside food &amp; drinks allowed.</li>
+        <li data-k="rule6">Backpacks are not permitted inside the premises. Backpacks cannot be checked or stored on the premises.</li>
+        <li data-k="rule7">No professional cameras allowed inside (unless permits are issued).</li>
+      </ol>
+      <div class="dressbox">
+        <h3 class="h3big" data-k="dress_h">Dress code</h3>
+        <ul class="dresslist">
+          <li data-k="dress1">No slippers &amp; flip flops allowed.</li>
+          <li data-k="dress2">No shorts &amp; tank tops for men.</li>
+          <li data-k="dress3">Dress appropriately.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="sec" data-k="sec_faq">FAQ</h2>
+    <details>
+      <summary data-k="q1">Is there an age limit?</summary>
+      <p data-k="a1">Yes — 21+. Alcoholic beverages are served to guests aged 21 and over only.</p>
+    </details>
+    <details>
+      <summary data-k="q2">How do I reserve a table?</summary>
+      <p data-k="a2">Pick a date and a table on the Reserve page, enter your name and WhatsApp number, then send the request. A table requires a Rp 250.000 deposit and a minimum spend of 1 bottle.</p>
+    </details>
+    <details>
+      <summary data-k="q3">How do UNITY tickets work?</summary>
+      <p data-k="a3">UNITY tickets are sold per date in Early Bird and Regular tiers on the Tickets page. Pick a date, type and quantity, then send your order via WhatsApp. Payment is settled over WhatsApp.</p>
+    </details>
+    <details>
+      <summary data-k="q4">When are you open?</summary>
+      <p data-k="a4">Every night from 10 PM at Jl. Gatot Subroto No. 94–96, Malang. Events like ONE LAST DANCE and UNITY run on their scheduled dates.</p>
+    </details>
+    <details>
+      <summary data-k="q5">What should I wear?</summary>
+      <p data-k="a5">Smart casual. No slippers or flip flops, and no shorts or tank tops for men.</p>
+    </details>
+    <details>
+      <summary data-k="q6">Can I bring a backpack or outside food?</summary>
+      <p data-k="a6">No. Backpacks are not permitted inside and cannot be checked or stored, and no outside food &amp; drinks are allowed.</p>
+    </details>
   </section>
 
   <section class="final">
@@ -390,6 +495,32 @@ var K={
  cap_stage:['03 — On stage','03 — Di stage'],
  maps_link:['OPEN IN MAPS ↗','BUKA DI MAPS ↗'],
  map_hint:['Swipe the map sideways →','Geser denah ke samping →'],
+ cd_next:['NEXT EVENT','EVENT BERIKUTNYA'],cd_live:['HAPPENING NOW','SEDANG BERLANGSUNG'],cd_live_dt:['Party ends 03:00','Pesta berakhir 03.00'],
+ cd_d:['DAYS','HARI'],cd_h:['HRS','JAM'],cd_m:['MIN','MNT'],cd_s:['SEC','DTK'],
+ sec_rules:['RULES','PERATURAN'],dress_h:['Dress code','Dress code'],
+ rule1:['Using or bringing illegal substances is not allowed inside the premises.','Dilarang membawa atau menggunakan zat terlarang di dalam area.'],
+ rule2:['No guns, sharp objects, or other weapons are allowed inside the premises.','Dilarang membawa senjata api, senjata tajam, atau senjata jenis lain ke dalam area.'],
+ rule3:['Any damaged property will be charged to the responsible guest.','Kerusakan properti akan dibebankan kepada tamu yang bertanggung jawab.'],
+ rule4:['Mind your personal belongings.','Jaga barang bawaan Anda sendiri.'],
+ rule5:['No outside food & drinks allowed.','Dilarang membawa makanan & minuman dari luar.'],
+ rule6:['Backpacks are not permitted inside the premises. Backpacks cannot be checked or stored on the premises.','Tas ransel tidak diizinkan masuk ke dalam area. Ransel tidak dapat dititipkan atau disimpan di tempat.'],
+ rule7:['No professional cameras allowed inside (unless permits are issued).','Dilarang membawa kamera profesional ke dalam area (kecuali memiliki izin).'],
+ dress1:['No slippers & flip flops allowed.','Dilarang memakai sandal & sandal jepit.'],
+ dress2:['No shorts & tank tops for men.','Pria dilarang memakai celana pendek & tank top.'],
+ dress3:['Dress appropriately.','Berpakaian sopan dan sesuai.'],
+ sec_faq:['FAQ','FAQ'],
+ q1:['Is there an age limit?','Apakah ada batas umur?'],
+ a1:['Yes — 21+. Alcoholic beverages are served to guests aged 21 and over only.','Ya — 21+. Minuman beralkohol hanya disajikan untuk tamu berusia 21 tahun ke atas.'],
+ q2:['How do I reserve a table?','Bagaimana cara reservasi meja?'],
+ a2:['Pick a date and a table on the Reserve page, enter your name and WhatsApp number, then send the request. A table requires a Rp 250.000 deposit and a minimum spend of 1 bottle.','Pilih tanggal dan meja di halaman Reservasi, isi nama dan nomor WhatsApp, lalu kirim permintaan. Meja membutuhkan deposit Rp 250.000 dan minimum spend 1 botol.'],
+ q3:['How do UNITY tickets work?','Bagaimana cara membeli tiket UNITY?'],
+ a3:['UNITY tickets are sold per date in Early Bird and Regular tiers on the Tickets page. Pick a date, type and quantity, then send your order via WhatsApp. Payment is settled over WhatsApp.','Tiket UNITY dijual per tanggal dalam tipe Early Bird dan Regular di halaman Tiket. Pilih tanggal, tipe, dan jumlah, lalu kirim pesanan lewat WhatsApp. Pembayaran diselesaikan via WhatsApp.'],
+ q4:['When are you open?','Kapan jam bukanya?'],
+ a4:['Every night from 10 PM at Jl. Gatot Subroto No. 94–96, Malang. Events like ONE LAST DANCE and UNITY run on their scheduled dates.','Setiap malam mulai jam 22.00 di Jl. Gatot Subroto No. 94–96, Malang. Event seperti ONE LAST DANCE dan UNITY berjalan sesuai tanggalnya.'],
+ q5:['What should I wear?','Dress code-nya apa?'],
+ a5:['Smart casual. No slippers or flip flops, and no shorts or tank tops for men.','Smart casual. Dilarang memakai sandal atau sandal jepit, dan pria dilarang memakai celana pendek atau tank top.'],
+ q6:['Can I bring a backpack or outside food?','Boleh bawa tas ransel atau makanan dari luar?'],
+ a6:['No. Backpacks are not permitted inside and cannot be checked or stored, and no outside food & drinks are allowed.','Tidak. Tas ransel tidak diizinkan masuk dan tidak bisa dititipkan atau disimpan, dan makanan & minuman dari luar tidak diizinkan.'],
  sec_tables:['TABLE OPTIONS','PILIHAN MEJA'],choose_spot:['Choose your spot','Pilih posisimu'],
  t_table:['Table','Meja'],t_table_d:['4 pax, close to the stage and dance floor.','4 pax, dekat stage dan area dance.'],one_bottle:['1 bottle','1 botol'],
  t_m:['Sofa Medium','Sofa Medium'],t_m_d:['6 pax, comfortable for small groups.','6 pax, nyaman untuk grup kecil.'],
@@ -649,6 +780,40 @@ function pricesHTML(){
 }
 if(pd('2026-12-27')<_today)document.getElementById('schedule').hidden=true;
 if(pd('2026-12-19')<_today)document.getElementById('xmas-card').hidden=true;
+
+/* ============ countdown ============ */
+var CD_OCC=(function(){
+  var out=[];
+  EVENTS.forEach(function(e){
+    var p=e.d.split('-');
+    var s=new Date(+p[0],+p[1]-1,+p[2],22,0,0).getTime();
+    out.push({ev:e.ev,d:e.d,start:s,end:s+5*3600*1000});
+  });
+  return out;
+})();
+function cdTick(){
+  var box=document.getElementById('cd');
+  if(box.hidden&&!CD_OCC.length)return;
+  var now=Date.now(),cur=null;
+  for(var i=0;i<CD_OCC.length;i++){if(CD_OCC[i].end>now){cur=CD_OCC[i];break}}
+  if(!cur){box.hidden=true;return}
+  box.hidden=false;
+  var live=now>=cur.start;
+  var ms=Math.max(0,(live?cur.end:cur.start)-now);
+  var d=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;
+  var pad=function(n){return n<10?'0'+n:''+n};
+  box.className='cd'+(cur.ev==='DOLLS'?' dolls':'')+(cur.ev.indexOf('ONE LAST')===0?' xmas':'')+(live?' live':'');
+  var k=document.getElementById('cd-k');
+  k.textContent=T(live?'cd_live':'cd_next');
+  document.getElementById('cd-ev').textContent=cur.ev;
+  var dt=fmtDate(pd(cur.d));
+  document.getElementById('cd-dt').textContent=live?dt+' · '+T('cd_live_dt'):dt+' · '+T('doors');
+  document.getElementById('cd-dd').textContent=pad(d);
+  document.getElementById('cd-hh').textContent=pad(h);
+  document.getElementById('cd-mm').textContent=pad(m);
+  document.getElementById('cd-ss').textContent=pad(s);
+}
+cdTick();setInterval(cdTick,1000);
 buildMap();
 applyLang();
 renderTickets();
