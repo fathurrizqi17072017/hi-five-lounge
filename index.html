@@ -73,6 +73,11 @@ input:focus{outline:none;border-color:var(--gold)}
 .info div{border-left:2px solid var(--gold);padding-left:14px}
 .info small{display:block;color:var(--mute);letter-spacing:.2em;font-size:11px}
 .final{text-align:center;border-top:1px solid var(--line)}
+.shots{max-width:1000px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:240px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#0d0c0a}
+.shots figcaption{padding-top:9px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:640px){.shots{grid-template-columns:1fr;gap:18px}.shots img{height:230px}}
 .dolls{margin-top:16px;background:linear-gradient(160deg,#241018,var(--card));border:1px solid var(--line);border-radius:18px;padding:32px 24px;text-align:center}
 .xmas{margin-top:16px;background:linear-gradient(160deg,#0b1723,var(--card));border:1px solid var(--line);border-radius:18px;padding:32px 24px;text-align:center}
 .xmas .big{font-family:Cinzel,Georgia,serif;font-size:clamp(28px,7vw,62px);font-weight:700;letter-spacing:.1em;color:#e4f3ff;line-height:1.05;margin:10px 0 6px}
@@ -176,6 +181,12 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:28px 20px 40px
       <a class="btn ghost" href="#event" data-k="cta_event">VIEW EVENT</a>
     </div>
   </header>
+
+  <div class="shots">
+    <figure><img src="img/bar.jpg" alt="Back bar with backlit brass screen and bottle display" loading="lazy"><figcaption data-k="cap_bar">01 — The bar</figcaption></figure>
+    <figure><img src="img/vip.jpg" alt="VIP booth with tufted sofas and marble tables" loading="lazy"><figcaption data-k="cap_vip">02 — VIP tables</figcaption></figure>
+    <figure><img src="img/stage.jpg" alt="Crew on stage in front of the LED wall" loading="lazy"><figcaption data-k="cap_stage">03 — On stage</figcaption></figure>
+  </div>
 
   <section id="event">
     <h2 class="sec" data-k="sec_event">EVENT</h2>
@@ -346,6 +357,9 @@ var K={
  xmas_meta:['Friday & Saturday, 18–19 December 2026 · Doors open 10 PM · Hi Five Lounge','Jumat & Sabtu, 18–19 Desember 2026 · Buka 22.00 · Hi Five Lounge'],
  xmas_line:['One final celebration before the holidays — three collectives, one dance floor.','Satu perayaan terakhir sebelum libur — tiga kolektif, satu dance floor.'],
  xmas_cta:['RESERVE A TABLE FOR ONE LAST DANCE','PESAN MEJA UNTUK ONE LAST DANCE'],
+ cap_bar:['01 — The bar','01 — Bar'],
+ cap_vip:['02 — VIP tables','02 — Meja VIP'],
+ cap_stage:['03 — On stage','03 — Di stage'],
  sec_tables:['TABLE OPTIONS','PILIHAN MEJA'],choose_spot:['Choose your spot','Pilih posisimu'],
  t_table:['Table','Meja'],t_table_d:['4 pax, close to the stage and dance floor.','4 pax, dekat stage dan area dance.'],one_bottle:['1 bottle','1 botol'],
  t_m:['Sofa Medium','Sofa Medium'],t_m_d:['6 pax, comfortable for small groups.','6 pax, nyaman untuk grup kecil.'],
