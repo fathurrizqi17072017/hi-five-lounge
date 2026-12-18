@@ -30,7 +30,8 @@ a{color:inherit}
 .btn.block{display:block;width:100%;padding:13px;font-size:14px;letter-spacing:.06em}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .navlinks a.btn{color:#1a1405}
-.lg{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:6px 12px;font:600 12px Inter,sans-serif;cursor:pointer}
+.lg{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:9px 13px;font:600 12px Inter,sans-serif;cursor:pointer;min-height:36px;min-width:44px}
+@media(max-width:640px){.topbar{padding:10px 12px;gap:8px}.logo{font-size:12px;letter-spacing:.12em}.navlinks{gap:8px}.navlinks .btn.sm{padding:8px 12px;font-size:11px;letter-spacing:.06em}.lg{padding:8px 10px;min-width:40px;min-height:34px;font-size:11px}}
 .eyebrow{font-size:11px;letter-spacing:.35em;color:var(--mute)}
 h2.sec{font-family:Cinzel,Georgia,serif;font-size:13px;letter-spacing:.28em;color:var(--gold);font-weight:500;margin:0 0 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -88,7 +89,7 @@ input:focus{outline:none;border-color:var(--gold)}
 .lu span{border:1px solid var(--gold);border-radius:999px;padding:7px 18px;font-size:14px;color:var(--gold2)}
 .lu span.mc{border-style:dashed;color:var(--text)}
 footer{text-align:center;color:var(--mute);font-size:12px;padding:28px 20px 40px;border-top:1px solid var(--line)}
-.stafflink{background:none;border:0;color:var(--mute);font:inherit;font-size:11px;letter-spacing:.2em;cursor:pointer;margin-top:10px;opacity:.55}
+.stafflink{background:none;border:0;color:var(--mute);font:inherit;font-size:11px;letter-spacing:.2em;cursor:pointer;margin-top:10px;opacity:.55;padding:10px 14px;min-height:38px}
 .stafflink:hover{color:var(--gold2);opacity:1}
 .soc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 .soc a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--gold2);text-decoration:none;letter-spacing:.04em}
@@ -140,8 +141,9 @@ a.igl:hover{border-bottom-color:var(--gold2)}
 #p-reserve .ev.long{font-size:clamp(20px,5.2vw,30px);letter-spacing:.08em}
 #p-reserve .ev.xmas{color:#9fd4f7}
 #p-reserve main{max-width:1100px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:1fr}
+#p-reserve main>*{min-width:0}
 @media(min-width:900px){#p-reserve main{grid-template-columns:1.7fr 1fr}}
-.mapwrap{overflow-x:auto}
+.mapwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 #p-reserve svg{width:100%;min-width:640px;display:block}
 .fix{fill:#1d1b17;stroke:#3a3426;stroke-width:1.5}
 .fixt{fill:var(--mute);font:600 13px Inter,sans-serif;text-anchor:middle}
@@ -157,6 +159,8 @@ a.igl:hover{border-bottom-color:var(--gold2)}
 .tb.sel .sh{fill:var(--gold);stroke:var(--gold2)}
 .tb.sel text{fill:#1a1405}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);margin-top:12px}
+.maphint{display:none}
+@media(max-width:640px){.maphint{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:10px;opacity:.8}}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:2px solid var(--gold)}
 .legend b{font-weight:400}
 .prices{display:grid;gap:8px;font-size:13px}
@@ -309,6 +313,7 @@ a.igl:hover{border-bottom-color:var(--gold2)}
       <div class="dates" id="r-dates"></div>
       <h2 class="sec" style="margin-top:18px" data-k="rv_table_h">CHOOSE A TABLE</h2>
       <div class="mapwrap"><svg viewBox="40 30 840 600" id="r-map" aria-label="Club floor plan"></svg></div>
+      <div class="maphint" data-k="map_hint">Swipe the map sideways →</div>
       <div class="legend">
         <span><i></i><b data-k="rv_avail">Available</b></span>
         <span><i style="background:var(--gold)"></i><b data-k="rv_sel">Selected</b></span>
@@ -384,6 +389,7 @@ var K={
  cap_vip:['02 — VIP tables','02 — Meja VIP'],
  cap_stage:['03 — On stage','03 — Di stage'],
  maps_link:['OPEN IN MAPS ↗','BUKA DI MAPS ↗'],
+ map_hint:['Swipe the map sideways →','Geser denah ke samping →'],
  sec_tables:['TABLE OPTIONS','PILIHAN MEJA'],choose_spot:['Choose your spot','Pilih posisimu'],
  t_table:['Table','Meja'],t_table_d:['4 pax, close to the stage and dance floor.','4 pax, dekat stage dan area dance.'],one_bottle:['1 bottle','1 botol'],
  t_m:['Sofa Medium','Sofa Medium'],t_m_d:['6 pax, comfortable for small groups.','6 pax, nyaman untuk grup kecil.'],
